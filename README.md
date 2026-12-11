@@ -1,33 +1,27 @@
-# AutoQA AI — AI Quality Engineering Platform
+# AutoQA AI | AI Quality Engineering Platform
 
-AutoQA AI is a documentation-first, evidence-based AI Quality Engineering Platform. It is designed as a pipeline of bounded Engines that ingest product context, discover application behavior, extract requirements, assess risk, generate and execute Playwright automation, detect defects, verify claims and report traceable evidence.
+A TypeScript prototype for turning product requirements into testable, traceable evidence. The repository includes a small working API and contract layer, plus design docs for the larger platform.
 
-## Current status
+## What works today
 
-The project is in the **Foundation and product-design phase**. No product implementation is approved yet.
+- A NestJS/Fastify API with a health endpoint, project endpoints, and a domain-event contract validation endpoint.
+- Shared domain models and contracts, with automated tests for domain objects, contract validation, and API behavior.
+- [GitHub Actions CI](https://github.com/talakalo/AI-Quality-Engineering-Platform/actions/workflows/ci.yml) runs the dependency audit, formatting check, build, type checks, and tests.
 
-The current work defines:
+## Run locally
 
-- Capability Map and MVP capability scope
-- Domain Model, System Flow and Event Model
-- AI Platform, Knowledge and Integration capabilities
-- Input Provider architecture
-- Quality Engineering Engine pipeline
-- Product, architecture, security and engineering specifications
-- Backlog, Epics, Roadmap and Release Plan
+Requires Node.js 22 or later.
 
-## Documentation
-
-Start with [`docs/README.md`](docs/README.md), then review the Foundation layer in [`docs/00_Foundation`](docs/00_Foundation).
-
-The intended lifecycle is:
-
-```text
-Ingest → Normalize → Discover → Analyze → Extract Requirements
-→ Assess Risk → Design Strategy → Generate Tests and Framework
-→ Execute → Detect Bugs → Verify → Report
+```bash
+npm ci
+npm run check
+npm run start --workspace @autoqa/api
 ```
 
-## Governance
+In another terminal, run `curl http://127.0.0.1:3001/health` to check the running API. To see how the API behaves under test, start with [the controller tests](apps/api/test/controllers.test.mjs).
 
-All documents are Draft until explicitly approved. Documentation approval does not authorize implementation. Product code will begin only after Foundation, scope, architecture, security, test strategy and Definition of Done gates are approved.
+## What's planned
+
+The working code is a foundation, not a complete AI testing platform. The proposed workflow spans product discovery, requirement analysis, risk-based test design, Playwright generation and execution, and evidence reporting. These end-to-end capabilities are not demonstrated by the current prototype.
+
+See the [documentation overview](docs/README.md) for the proposed architecture, capability map, and delivery gates. Design documents remain drafts unless explicitly approved.
