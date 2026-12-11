@@ -5,7 +5,8 @@ A TypeScript prototype for turning product requirements into testable, traceable
 ## What works today
 
 - A NestJS/Fastify API with a health endpoint, project endpoints, and a domain-event contract validation endpoint.
-- Shared domain models and contracts, with automated tests for domain objects, contract validation, and API behavior.
+- Shared domain models and contracts, with automated tests for domain objects and contract validation.
+- HTTP tests exercise the real NestJS/Fastify routing stack: readiness, project creation and listing, and the response to an incomplete domain event.
 - [GitHub Actions CI](https://github.com/talakalo/AI-Quality-Engineering-Platform/actions/workflows/ci.yml) runs the dependency audit, formatting check, build, type checks, and tests.
 
 ## Run locally
@@ -18,7 +19,7 @@ npm run check
 npm run start --workspace @autoqa/api
 ```
 
-In another terminal, run `curl http://127.0.0.1:3001/health` to check the running API. To see how the API behaves under test, start with [the controller tests](apps/api/test/controllers.test.mjs).
+In another terminal, run `curl http://127.0.0.1:3001/health` to check the running API. To see how the API behaves under test, start with [the HTTP tests](apps/api/test/http.test.mjs). They boot the application in-process and do not need an external service or credentials. This is a local demo with in-memory project data, not a production deployment.
 
 ## What's planned
 
